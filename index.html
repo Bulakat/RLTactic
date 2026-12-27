@@ -178,7 +178,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
   </div>
 </aside>
 </div>
-<footer class="foot">RLTactic v1.0.2 · <a href="https://github.com/Bulakat/RLTactic/releases/tag/v1.0.2" target="_blank" rel="noopener">Release notları</a> · <a href="https://github.com/Bulakat/RLTactic" target="_blank" rel="noopener">GitHub</a></footer>
+<footer class="foot">RLTactic v1.0.3 · <a href="https://github.com/Bulakat/RLTactic/releases/tag/v1.0.3" target="_blank" rel="noopener">Release notları</a> · <a href="https://github.com/Bulakat/RLTactic" target="_blank" rel="noopener">GitHub</a></footer>
 </main>
 
 <!-- PRO IQ PANEL -->
@@ -1185,7 +1185,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       var team = tr ? (tm === "b" ? "Mavi takım" : "Turuncu takım") : (tm === "b" ? "Blue team" : "Orange team");
       out.push(team + ": " + ids.map(function(id, i){ return (i + 1) + ". " + playerLabel(id, tm, tr ? "tr" : "en"); }).join(" · "));
       var last = ids[ids.length - 1];
-      if(mode >= 3) out.push("  → " + (tr ? "3. adam " : "3rd man ") + playerLabel(last, tm, tr ? "tr" : "en") + (tr ? ": topa dalma, kaleye dönüp arka direği koru, rebound'u bekle." : ": don't dive at the ball — get back to the back post and wait for the rebound."));
+      if(mode >= 3) out.push("  → " + (tr ? "3. adam " : "3rd man ") + playerLabel(last, tm, tr ? "tr" : "en") + (tr ? ": genelde topa dalma; kaleye dönüp arka direği koru, rebound'u bekle (duruma göre erken basmak da olabilir)." : ": usually don't dive at the ball — get back to the back post and wait for the rebound (pressing early can be right sometimes)."));
       else if(mode === 2) out.push("  → " + (tr ? "Savunan adam " : "Defending man ") + playerLabel(last, tm, tr ? "tr" : "en") + (tr ? ": ilk adamda challenge varken sen kaleyi kapat, ikinci dalış yok." : ": while the first man challenges, you cover the net — no second dive."));
       else out.push("  → " + (tr ? "1v1: tek adamsın; topa yakınsın, arkanda kimse yok — riske girmeden önce boost ve mesafeni kontrol et." : "1v1: you're alone; check your boost and distance before taking risks."));
     });
@@ -1227,7 +1227,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     if(/(sen kimsin|adın ne|adin ne|who are you|what are you|nesin)/.test(ql))
       return t("Ben Pro IQ — RLTactic'in koçuyum. Tahtadaki konumları okuyup rotasyon, kickoff, boost ve mekanikler hakkında somut tavsiyeler veririm. Çevrimdışıyken bile.", "I'm Pro IQ, the RLTactic coach. I read the positions on the board and give concrete advice on rotation, kickoffs, boost and mechanics — even fully offline.");
     if(/(yardım|yardim|ne yapabilirsin|neler yapabilirsin|help|what can you do|menu|menü)/.test(ql))
-      return t("Şunları sorabilirsin:\n• Tahtaya özel: \"rotasyonum nasıl?\", \"kim 1. adam?\"\n• Kickoff, boost yönetimi, shadow savunma\n• Mekanikler: speedflip, half flip, wave dash, flip reset, air dribble\n• 1v1 taktikleri ve gamesense", "Try asking me:\n• Board-specific: \"how is my rotation?\", \"who is 1st man?\"\n• Kickoffs, boost management, shadow defence\n• Mechanics: speedflip, half flip, wave dash, flip resets, air dribbles\n• 1v1 tactics and gamesense");
+      return t("Şunları sorabilirsin:\n• Tahtaya özel: \"rotasyonum nasıl?\", \"kim 1. adam?\"\n• Kickoff, boost yönetimi, shadow savunma\n• Mekanikler: speedflip, half flip, wave dash, flip reset, air dribble\n• 1v1 taktikleri ve gamesense\nNot: Örnek verirsen onu birebir kopyalamam, niyetini anlarım. Bir şeyin şart olduğunu da söylemem; alternatifini sunarım.", "Try asking me:\n• Board-specific: \"how is my rotation?\", \"who is 1st man?\"\n• Kickoffs, boost management, shadow defence\n• Mechanics: speedflip, half flip, wave dash, flip resets, air dribbles\n• 1v1 tactics and gamesense\nNote: if you give an example I won't copy it literally, I'll get your intent. I also won't claim something is indispensable; I'll offer alternatives.");
     if(/^(tamam|ok|oldu|anladım|anladim|👍)/.test(ql))
       return t("👍 Başka bir sorun var mı?", "👍 Any other question?");
     if(/(görüşürüz|gorusuruz|bay bay|hoşça kal|hosca kal|bye|goodbye|see you)/.test(ql))
@@ -1254,8 +1254,8 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     var tr = lang === "tr";
     return boardAnalysis(lang) + "\n\n" +
       (tr
-        ? "Bu konuyu çevrimiçi asistana da soramadım (bağlantı/kota), ama tahta üzerinden genel planın:\n• Topa en yakın adam baskıya gider, diğerleri savunma hattını ve pas opsiyonlarını kurar.\n• Top kaybedilirse önce kaleye dönülür; boost yolda toplanır.\n• Şunları sorabilirsin: rotasyon, kickoff, boost yönetimi, shadow savunma, speedflip, half flip, wave dash, flip reset, 1v1 taktikleri, gamesense."
-        : "I couldn't reach the online assistant for this one (connection/quota), but from the board your general plan is:\n• Closest man presses; everyone else sets the defensive line and passing options.\n• When possession is lost, get back to net first; scoop boost on the way.\n• You can ask me about: rotation, kickoffs, boost management, shadow defence, speedflip, half flip, wave dash, flip resets, 1v1 tactics, gamesense.");
+        ? "Bu konuyu çevrimiçi asistana da soramadım (bağlantı/kota), ama tahta üzerinden genel planın:\n• Topa en yakın adam baskıya gider, diğerleri savunma hattını ve pas opsiyonlarını kurar.\n• Top kaybedilirse önce kaleye dönülür; boost yolda toplanır.\n• Not: Tek doğru yol yok; duruma göre alternatifler de geçerli, şart koşmam.\n• Şunları sorabilirsin: rotasyon, kickoff, boost yönetimi, shadow savunma, speedflip, half flip, wave dash, flip reset, 1v1 taktikleri, gamesense."
+        : "I couldn't reach the online assistant for this one (connection/quota), but from the board your general plan is:\n• Closest man presses; everyone else sets the defensive line and passing options.\n• When possession is lost, get back to net first; scoop boost on the way.\n• Note: there's no single right way; alternatives can work depending on the situation, and I won't treat anything as indispensable.\n• You can ask me about: rotation, kickoffs, boost management, shadow defence, speedflip, half flip, wave dash, flip resets, 1v1 tactics, gamesense.");
   }
 
   async function sendAiMessage(){
@@ -1297,7 +1297,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
 
       var promptMsg = "Current Language: " + curLang + "\nBoard state: " + JSON.stringify(contextState) + "\n\nUser Question: " + text;
 
-      var instruction = "You are Pro IQ, an elite Rocket League coach (RLCS/SSL level). Answer precisely and concretely for the given board state, in the language code given. Use short bullet lines starting with '•'. No markdown symbols (*, #, `), no asterisks at all. Max ~180 words.\n\n";
+      var instruction = "You are Pro IQ, an elite Rocket League coach (RLCS/SSL level). Answer precisely and concretely for the given board state, in the language code given. Use short bullet lines starting with '•'. No markdown symbols (*, #, `), no asterisks at all. Max ~180 words.\nRules: (1) Be balanced and nuanced — mention trade-offs and when advice changes with the situation; never present extremes as absolute truth. (2) If the user gives an example, treat it as an illustration of format/intent, never copy it literally — understand what they actually want. (3) Never claim something is indispensable when alternatives exist; offer alternatives and workarounds instead.\n\n";
       var ctrl = ("AbortController" in window) ? new AbortController() : null;
       var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(_){} }, 15000) : null;
       var response = await fetch(

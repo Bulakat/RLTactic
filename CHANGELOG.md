@@ -3,6 +3,17 @@
 All notable changes to RLTactic are documented here.
 Bu dosyada RLTactic'in tüm önemli değişiklikleri yer alır.
 
+## [v1.0.3] - 2026-12-27
+
+### Changed / Değişti
+- **Pro IQ behaviour rules**: balanced/nuanced answers (trade-offs and
+  situational exceptions instead of absolutes), user examples are treated
+  as format/intent illustrations rather than literal content to copy, and
+  nothing is presented as indispensable when alternatives exist. Applied
+  to the online prompt, the help/fallback texts and softened board advice.
+
+---
+
 ## [v1.0.2] - 2026-12-27
 
 ### Fixed / Düzeltildi
@@ -71,6 +82,7 @@ handlers attached and did nothing. They're all fixed now.
 
 ---
 
+[v1.0.3]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.3
 [v1.0.2]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.2
 [v1.0.1]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.0
