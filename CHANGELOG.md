@@ -14,6 +14,18 @@ Bu dosyada RLTactic'in tüm önemli değişiklikleri yer alır.
 
 ---
 
+## [v1.0.3] - 2026-12-27
+
+### Eklendi / D?zeltildi
+- **?ngilizce ayar? kald?r?ld?:** Aray?z tamamen T?rk?e.
+- **Yeni saha ara?lar?:** Savunma / H?cum dizilim presetleri ve **Aynala ?** butonu eklendi.
+- **Animasyon h?z?:** Yava? / Normal / H?zl? se?ene?i.
+- **Taktik notu:** Kaydedilen taktiklere k?sa not eklenebiliyor (k?t?phanede g?r?n?r).
+- **Pro IQ daha ak?ll?:** Demo, aerial, flick/dribble, clear, pas konular? eklendi; selamla?ma/niyet alg?s? iyile?tirildi; T?rk?e yaz?m varyasyonlar? (speedfl?p vb.) tan?n?yor.
+- **Kar??lama mesaj?** yenilendi, daha net ve k?sa.
+
+---
+
 ## [v1.0.2] - 2026-12-27
 
 ### Fixed / Düzeltildi
@@ -82,6 +94,7 @@ handlers attached and did nothing. They're all fixed now.
 
 ---
 
+[v1.0.3]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.3
 [v1.0.3]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.3
 [v1.0.2]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.2
 [v1.0.1]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.1

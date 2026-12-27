@@ -91,8 +91,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
 <header>
   <span class="logo">RLTactic <span>PRO IQ</span></span>
   <div class="top-right">
-    <button id="bDownloadApp" class="top-btn" data-i18n="dl_app">📥 Yükle</button>
-    <button id="bLang" class="top-btn">TR / EN</button>
+    <button id="bDownloadApp" class="top-btn">📥 Yükle</button>
   </div>
 </header>
 
@@ -100,7 +99,10 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
 <div class="row">
   <div class="seg" role="group"><button class="md on" data-m="1">1v1</button><button class="md" data-m="2">2v2</button><button class="md" data-m="3">3v3</button></div>
   <div class="grp">
-    <button id="bKick" class="cta" data-i18n="kickoff">Yeni kickoff</button>
+    <button id="bKick" class="cta">Yeni kickoff</button>
+    <button id="bDefense" class="ghost">Savunma</button>
+    <button id="bAttack" class="ghost">H?cum</button>
+    <button id="bMirror" class="ghost">Aynala ?</button>
   </div>
 </div>
 
@@ -143,12 +145,17 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
   <div class="panel">
     <h3 data-i18n="h_anim">Animasyon</h3>
     <div class="grp">
-      <button id="bAdd" data-i18n="btn_add">Adım ekle</button>
-      <button id="bUpd" data-i18n="btn_upd">Güncelle</button>
-      <button id="bDel" data-i18n="btn_del">Adım sil</button>
-      <button id="bPlay" class="cta" data-i18n="btn_play">Oynat</button>
-      <button id="bGif" data-i18n="b_gif">Video</button>
-      <button id="bFclr" class="ghost" data-i18n="btn_fclr">Hepsini sil</button>
+      <button id="bAdd">Ad?m ekle</button>
+      <button id="bUpd">G?ncelle</button>
+      <button id="bDel">Ad?m sil</button>
+      <button id="bPlay" class="cta">Oynat</button>
+      <button id="bGif">Video</button>
+      <button id="bFclr" class="ghost">Hepsini sil</button>
+      <select id="speedSel" style="width:auto;min-width:110px">
+        <option value="1700">Yava?</option>
+        <option value="1300" selected>Normal</option>
+        <option value="800">H?zl?</option>
+      </select>
     </div>
     <div class="chips" id="chips"></div>
     <p class="hint" style="margin:8px 0 0" data-i18n="hints_shortcuts">Kısayollar: Ctrl+Z geri al, Ctrl+Shift+Z yinele, V taşı, P kalem, A ok, R kare, C daire, E silgi, Boşluk oynat/durdur</p>
@@ -167,9 +174,10 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
   </div>
   <div class="panel">
     <h3 data-i18n="h_saved">Kayıtlı Taktikler</h3>
-    <div class="save"><input id="sname" maxlength="30" data-i18n-ph="ph_name" placeholder="Taktik adı"><button id="bSave" data-i18n="btn_save">Kaydet</button></div>
-    <div class="save"><input id="tcode" maxlength="5000" data-i18n-ph="ph_code" placeholder="Taktik kodu yapıştır"><button id="bLoadCode" class="ghost" data-i18n="btn_loadcode">Kodu Yükle</button></div>
-    <button id="bShareCode" class="ghost" style="width:100%" data-i18n="btn_sharecode">Mevcut taktiğin kodunu oluştur</button>
+    <div class="save"><input id="sname" maxlength="30" placeholder="Taktik ad?"><button id="bSave">Kaydet</button></div>
+    <textarea id="snote" maxlength="280" placeholder="Not (opsiyonel): ?rn. 2. adam boost al?p geri d?ns?n" style="width:100%;min-height:56px;margin-bottom:6px;resize:vertical"></textarea>
+    <div class="save"><input id="tcode" maxlength="5000" placeholder="Taktik kodu yap??t?r"><button id="bLoadCode" class="ghost">Kodu Y?kle</button></div>
+    <button id="bShareCode" class="ghost" style="width:100%">Mevcut takti?in kodunu olu?tur</button>
     <div id="lib"></div>
   </div>
   <div class="panel">
@@ -193,7 +201,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
   </div>
 
   <div class="ai-body" id="aiChatBody">
-    <div class="msg ai" data-i18n="ai_welcome">Selam! Ben Pro IQ. Tahtayı görerek cevap veririm — rotasyon, kickoff, boost, mekanikler... Aşağıdan birini seç ya da direk yaz.</div>
+    <div class="msg ai">Selam, pro! Tahtay? okuyup rotasyonu, kickoff'? ve boost'u somut olarak ??z?mliyorum. Ne bilmek istiyorsun?</div>
   </div>
   <div class="ai-footer">
     <div class="ai-input-row">
@@ -257,10 +265,6 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       fab_btn: "🤖 Pro IQ Asistanı",
       drawer_title: "Pro IQ Taktik Asistanı",
       ai_welcome: "Selam, pro! Tahtayı okuyup rotasyonu, kickoff'ı ve boost'u somut olarak çözümliyorum. Hemen birini seç ya da sor.",
-      qchip_rot: "Tahtaya göre rotasyonum nasıl?",
-      qchip_kick: "Kickoff'ta ne yapmalıyım?",
-      qchip_speed: "Speedflip nasıl atılır?",
-      qchip_boost: "Boost'u nasıl yönetmeliyim?",
       chat_ph: "Pro IQ'ya mekanik veya taktik sor...",
       chat_send: "Gönder"
     },
@@ -287,18 +291,14 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       p_name: "Name", p_role: "Role",
       fab_btn: "🤖 Pro IQ Assistant",
       drawer_title: "Pro IQ Tactical Assistant",
-      ai_welcome: "Hey RL champ! Tahtayı çözmek için buradayım — rotasyon, kickoff ve boost mekanikleriyim. Hangi soruya cevap verelim?"
-      qchip_rot: "How is my rotation on this board?",
-      qchip_kick: "What should I do on kickoff?",
-      qchip_speed: "How do I speedflip?",
-      qchip_boost: "How should I manage boost?",
+      ai_welcome: "Hey! I read the board and give concrete rotation, kickoff and boost advice. What do you want to know?",
       chat_ph: "Ask Pro IQ for mechanics or tactics...",
       chat_send: "Send"
     }
   };
 
-  var curLang = localStorage.getItem("rltactic_lang") || "tr";
-  function t(key){ return (dict[curLang] && dict[curLang][key]) ? dict[curLang][key] : key; }
+  var curLang = "tr";
+  function t(key){ return (dict.tr && dict.tr[key]) ? dict.tr[key] : key; }
 
   var FORM = {1:{b1:1,o1:1,ball:1}, 2:{b1:1,b2:1,o1:1,o2:1,ball:1}, 3:{b1:1,b2:1,b3:1,o1:1,o2:1,o3:1,ball:1}};
   var ALL = ["b1","b2","b3","o1","o2","o3","ball"];
@@ -707,7 +707,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     backupStrokes = null;
     draw();
     var bPlay = $("bPlay");
-    if(bPlay) bPlay.textContent = t("btn_play");
+    if(bPlay) bPlay.textContent = "Oynat";
     if(recording && recorder){ try { recorder.stop(); } catch(_){} }
     renderChips();
   }
@@ -835,6 +835,61 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     setup(function(){ ko = (ko + 1) % KO[mode].length; resetForm(mode); });
   };
 
+  function mirrorState(){
+    var map = {b1:"o1",b2:"o2",b3:"o3",o1:"b1",o2:"b2",o3:"b3",ball:"ball"};
+    var nt = {};
+    ALL.forEach(function(id){
+      var src = tokens[map[id]] || tokens[id];
+      nt[id] = {x: Math.round(1000 - src.x), y: Math.round(640 - src.y)};
+    });
+    tokens = nt;
+    var ns = {};
+    Object.keys(strokes).forEach(function(k){
+      var st = clone(strokes[k]);
+      st.p = st.p.map(function(v, i){ return i % 2 === 0 ? Math.round(1000 - v) : Math.round(640 - v); });
+      ns[k] = st;
+    });
+    strokes = ns;
+  }
+
+  var bMirror = $("bMirror");
+  if(bMirror) bMirror.onclick = function(){
+    setup(function(){ mirrorState(); });
+  };
+
+  function applyPreset(kind){
+    var m = mode;
+    var bDef = {
+      1: [{x:170,y:320}],
+      2: [{x:160,y:250},{x:220,y:430}],
+      3: [{x:150,y:320},{x:230,y:200},{x:230,y:440}]
+    };
+    var oAtt = {
+      1: [{x:430,y:320}],
+      2: [{x:420,y:260},{x:420,y:380}],
+      3: [{x:430,y:320},{x:360,y:200},{x:360,y:440}]
+    };
+    var bAtt = {
+      1: [{x:570,y:320}],
+      2: [{x:580,y:260},{x:580,y:380}],
+      3: [{x:570,y:320},{x:640,y:200},{x:640,y:440}]
+    };
+    var oDef = {
+      1: [{x:830,y:320}],
+      2: [{x:840,y:250},{x:780,y:430}],
+      3: [{x:850,y:320},{x:770,y:200},{x:770,y:440}]
+    };
+    var blue = (kind === "def") ? bDef[m] : bAtt[m];
+    var orange = (kind === "def") ? oAtt[m] : oDef[m];
+    for(var i=0;i<m;i++){ tokens["b"+(i+1)] = {x:blue[i].x, y:blue[i].y}; tokens["o"+(i+1)] = {x:orange[i].x, y:orange[i].y}; }
+    tokens.ball = {x:500,y:320};
+  }
+
+  var bDefense = $("bDefense");
+  if(bDefense) bDefense.onclick = function(){ setup(function(){ applyPreset("def"); }); };
+  var bAttack = $("bAttack");
+  if(bAttack) bAttack.onclick = function(){ setup(function(){ applyPreset("att"); }); };
+
   function applyMode(m){
     mode = m;
     each(".md", function(b){ b.classList.toggle("on", +b.getAttribute("data-m")===m); });
@@ -894,8 +949,11 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     if(playing){ stopPlay(); return; }
     if(frames.length<2){ alert(t("alerts_steps")); return; }
     playing = true; backup = clone(tokens); backupStrokes = clone(strokes);
-    var seq = clone(frames); bPlay.textContent = t("btn_stop");
-    var seg = 0, t0 = performance.now(), DUR = 1300, HOLD = 350;
+    var seq = clone(frames); bPlay.textContent = "Durdur";
+    var speedEl = $("speedSel");
+    var DUR = speedEl ? (+speedEl.value || 1300) : 1300;
+    var HOLD = Math.max(180, Math.round(DUR * 0.27));
+    var seg = 0, t0 = performance.now();
     function step(now){
       if(!playing) return;
       var el = Math.max(0, now-t0), a = frameTokens(seq[seg]), b = frameTokens(seq[seg+1]);
@@ -976,7 +1034,8 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
   function persistLib(lib){ try { localStorage.setItem(LIB_KEY, JSON.stringify(lib)); } catch(_){} }
 
   function tacticData(){
-    return {app:"RLTactic", v:1, mode:mode, ko:ko, tokens:clone(tokens), labels:clone(labels), strokes:clone(strokes), frames:clone(frames)};
+    var noteEl = $("snote");
+    return {app:"RLTactic", v:2, mode:mode, ko:ko, note:(noteEl?noteEl.value:""), tokens:clone(tokens), labels:clone(labels), strokes:clone(strokes), frames:clone(frames)};
   }
 
   function applyTactic(d){
@@ -989,6 +1048,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     strokes = d.strokes ? clone(d.strokes) : {};
     frames = d.frames ? clone(d.frames) : [];
     fsel = -1;
+    var noteEl = $("snote"); if(noteEl) noteEl.value = d.note || "";
     ALL.forEach(function(id){
       if(!tokens[id]) tokens[id] = {x:500, y:320};
       if(rows[id]){
@@ -1028,7 +1088,8 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       var name = document.createElement("span"); name.className = "ln";
       var nm = document.createElement("span"); nm.textContent = entry.name;
       var dt = document.createElement("small");
-      dt.textContent = entry.data.mode + "v" + entry.data.mode + " · " + new Date(entry.ts).toLocaleDateString(curLang === "tr" ? "tr-TR" : "en-US");
+      var note = (entry.data && entry.data.note) ? " ? " + entry.data.note : "";
+      dt.textContent = entry.data.mode + "v" + entry.data.mode + " ? " + new Date(entry.ts).toLocaleDateString("tr-TR") + note;
       name.appendChild(nm); name.appendChild(dt);
       var bLoad = document.createElement("button"); bLoad.textContent = t("btn_load");
       bLoad.onclick = function(){ if(applyTactic(entry.data)) window.scrollTo({top:0, behavior:"smooth"}); };
@@ -1145,7 +1206,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     {k:["half flip","halfflip"],
      tr:"Half flip:\n• Geriye giderken arkaya flip atarken flip'in ortasında stick'i ileri çek ve powerslide bas; araba ileri yöne dönerek çıkar.\n• Az boostla kaleye dönüşlerde ve challenge sonrası kaçışta ~0.3 saniye kazandırır — SSL dönüşlerinin standardı budur.",
      en:"Half flip:\n• While flipping backwards, pull the stick forward mid-flip and hold powerslide; the car lands facing forward.\n• Saves ~0.3s on low-boost rotations back to net and escapes after challenges — this is the SSL standard recovery."},
-    {k:["air dribble","ceiling","tavan","tavandan"],
+    {k:["air dribble","airdribble","ceiling","tavan","tavandan","hava topu s?r"],
      tr:"Air dribble / tavan:\n• Topu burnunda yumuşak taşı; her dokunuşta boost'u tek tek (feather) ver, topu ezme.\n• Tavandan: topu tavana yapıştır, araba tavana dönünce top yapışır; düşerken altına girip sür.\n• Önce yer mekanikleri (dribble, flick, pop-up) oturmalı; havaya aceleyle çıkılırsa sadece boost harcarsın.",
      en:"Air dribble / ceiling:\n• Carry the ball softly on your nose; feather boost on every touch instead of holding it.\n• Ceiling: stick the ball to the ceiling, drive upside-down onto it, then drop with it and get underneath.\n• Master ground mechanics (dribble, flicks, pop-ups) first; jumping into the air early just wastes boost."},
     {k:["1v1","birebir","solo","tek tek"],
@@ -1157,6 +1218,21 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     {k:["fake","sahte"],
      tr:"Fake'ler:\n• Fake challenge: vuracak gibi yapıp son anda dön — rakip panik şut atar ya da topu ayağından açar.\n• Kickoff fake'i ve flick fake'i de aynı mantık: rakibin zamanlamasını bozmak.\n• Fake, rakibin ilk hamleyi yapmasına izin verip senin arkandan gelen ikinci hamleyle cezalandırmaktır; plansız fake = bedava top kaybı.",
      en:"Fakes:\n• Fake challenge: shape to strike, then bail at the last moment — the opponent panics into an early shot or gives the ball away.\n• Kickoff fakes and flick fakes work on the same idea: break the opponent's timing.\n• A fake lets the opponent commit first so your second action punishes him; a planless fake is a free turnover."},
+    {k:["demo","demolition","patlat","y?k"],
+     tr:"Demo (patlatma):\n? Demo i?in topu de?il arabay? oyna; rakip topu ta??yorsa ve arkas?nda bo?luk varsa git.\n? 3. adam demoya en uygun oyuncudur: top m?cadelesini bozmaz, geri d?n??? de var.\n? Savunmada demo yemek i?in tek topa bakma; kenar g?zle rakibi kontrol et.",
+     en:"Demos:\n? Play the car, not the ball; go when the opponent is dribbling and space is open behind him.\n? The 3rd man is the best demo candidate: it doesn't break ball pressure and he can recover.\n? On defence, don't tunnel on the ball ? keep the demo threat in your peripheral vision."},
+    {k:["aerial","hava topu","fly","u?"],
+     tr:"Aerial:\n? Her havaya atlama: ?nce yerde kontrol daha g?venli. Havaya ??kacaksan ilk dokunu?un net olsun (?ut, clear, pas).\n? Fast aerial: z?pla, burnu yukar? k?r, ikinci z?plama + boost ayn? anda.\n? Hava topunda rakip senden yukar?daysa bekle; yere d??eni al.",
+     en:"Aerials:\n? Don't jump for every ball: ground control is safer. If you go up, make the first touch count (shot, clear, pass).\n? Fast aerial: jump, tilt nose up, second jump + boost together.\n? If the opponent is higher, stay down and take the bounce."},
+    {k:["flick","dribble","top s?r","s?rme"],
+     tr:"Dribble/Flick:\n? Topu burnunda dengelerken k???k boost dokunu?lar? yap; topu ezme.\n? 45?/diagonal flick en g?venlisi: z?pla, hafif geri ?ekip yana k?r, sonra flip.\n? Rakip ?ok yak?nsa hemen flick yapma; fake dribble ile z?plat?p geciktir.",
+     en:"Dribble/Flick:\n? Balance the ball on your nose with tiny boost taps; don't over-boost into it.\n? The 45? diagonal flick is safest: jump, pull back slightly and tilt, then flip.\n? Don't flick immediately if the defender is close; fake and delay to force the challenge."},
+    {k:["clear","temizle","defans","kurtar","save"],
+     tr:"Temizleme (clear):\n? Panikle ortaya kesme; m?mk?nse yan duvara veya k??eye temizle.\n? G??l? clear'den sonra hemen boost pe?ine ko?ma ? ?nce pozisyon al.\n? 2. adam bo? topu merkeze de?il g?venli y?ne y?nlendirsin.",
+     en:"Clears:\n? Don't panic-clear to the middle; send it to the side wall or corner when possible.\n? After a strong clear, don't chase boost blindly ? recover position first.\n? The 2nd man should redirect loose balls to safety, not back to mid."},
+    {k:["pass","pas","merkez","center","orta yap"],
+     tr:"Pas/Merkez:\n? Merkez topu kaleye de?il, tak?m arkada??n?n ko?u ?izgisine at.\n? Backboard pas? g??l?d?r: top geri sekti?inde gelen adam haz?r olur.\n? Pas vermeden ?nce k?saca bak: bo? adam var m?, yoksa kendin bitir.",
+     en:"Passing:\n? Don't center straight at the net; play it into your teammate's path.\n? Backboard passes are strong: the incoming player arrives as it drops.\n? Glance before passing: is someone there? If not, finish it yourself."},
     {k:["powerslide","power slide","powerslide cut"],
      tr:"Powerslide:\n• Powerslide cut: top yandan gelirken kısa powerslide basıp yön değiştir; topu durdurmadan rakibi şaşırtan yöne çevirirsin.\n• Düşük hızda dönüşlerde kısa basmak dönüşü hızlandırır; uzun basmak hız kaybettirir.",
      en:"Powerslide:\n• Powerslide cut: tap powerslide as the ball arrives from the side to redirect it without killing its speed, wrong-footing the opponent.\n• Short taps sharpen low-speed turns; holding it bleeds speed."}
@@ -1215,8 +1291,8 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     var ql = normQ(q).replace(/[.!?]+$/g, "").trim();
     var tr = answerLang(q) !== "en";
     var t = function(a, b){ return tr ? a : b; };
-    if(/^(selam+|merhaba|hey+|hi+|hello|selamun aleykum|iyi günler|günaydın|gunaydin|good morning|good evening)$/.test(ql) || ql.length <= 3 && /^(hi|hey|selam)$/.test(ql))
-      return t("Selam! 👋 Neyi merak ediyorsun? Örn: \"şu an rotasyonum nasıl?\", \"speedflip nasıl atılır?\"", "Hey! 👋 What do you want to know? E.g. \"how is my rotation right now?\", \"how do I speedflip?\"");
+    if(/^(selam+|merhaba+|hey+|hi+|hello+|sa|as|selamun aleykum|sea|iyi g?nler|g?nayd?n|gunaydin|iyi ak?amlar|iyi aksamlar|good morning|good evening|naber|nap?yon|napiyon)$/.test(ql) || (ql.length <= 5 && /^(selam|hey|hi|sa|as)$/.test(ql)))
+      return t("Selam! ?? Tahtadaki duruma bakay?m m?, yoksa belirli bir konu mu sormak istiyorsun?", "Hey! ?? Want me to read the board, or do you have a specific question?");
     if(/(teşekkür|tesekkur|sağ ol|sag ol|eyvallah|thanks|thank you|great|awesome|nice)/.test(ql) && ql.length < 60)
       return t("Rica ederim! Başka bir şey?", "Anytime! Anything else?");
     if(/(sen kimsin|adın ne|adin ne|who are you|what are you|nesin)/.test(ql))
@@ -1343,28 +1419,12 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
   });
 
   function applyLanguage(){
-    document.documentElement.lang = curLang;
-    document.querySelectorAll("[data-i18n]").forEach(function(el){
-      var k = el.getAttribute("data-i18n"); if(t(k)) el.textContent = t(k);
-    });
-    document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
-      var k = el.getAttribute("data-i18n-ph"); if(t(k)) el.placeholder = t(k);
-    });
-    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
-      var k = el.getAttribute("data-i18n-aria"); if(t(k)) el.setAttribute("aria-label", t(k));
-    });
-    var bl = $("bLang");
-    if(bl) bl.textContent = curLang.toUpperCase() + " / " + (curLang === "tr" ? "EN" : "TR");
+    document.documentElement.lang = "tr";
     updPlayerPlaceholders();
     updKo(); updSide(); renderChips(); renderLib();
   }
 
-  var bLang = $("bLang");
-  if(bLang) bLang.onclick = function(){
-    curLang = curLang === "tr" ? "en" : "tr";
-    localStorage.setItem("rltactic_lang", curLang);
-    applyLanguage();
-  };
+  // Dil sabit: T?rk?e
 
   applyMode(mode); updHist(); applyLanguage(); draw();
 })();
