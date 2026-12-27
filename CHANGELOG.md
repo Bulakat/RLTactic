@@ -3,6 +3,22 @@
 All notable changes to RLTactic are documented here.
 Bu dosyada RLTactic'in tüm önemli değişiklikleri yer alır.
 
+## [v1.0.1] - 2026-12-27
+
+### Fixed / Düzeltildi
+- **Pro IQ assistant rewritten**: the old version posted to an API that is
+  now quota/rate limited (HTTP 402) and swallowed the error, replying with
+  a useless generic message. The assistant now has a built-in local expert
+  brain: it reads the live board (mode, player positions/labels), detects
+  the topic (rotation, kickoff, boost, shadow defence, speedflip, half
+  flip, wave dash, flip resets, air dribbles, 1v1, gamesense, fakes,
+  powerslide) and answers concretely — including board-specific rotation
+  analysis ("who is 1st/3rd man right now"). The online API is only tried
+  for unmatched questions, with a timeout, and any failure falls back to a
+  smart local answer instead of filler. Works fully offline.
+
+---
+
 ## [v1.0.0] - 2026-12-27
 
 First public release — and a big cleanup: several buttons shown in the UI
@@ -40,4 +56,5 @@ handlers attached and did nothing. They're all fixed now.
 
 ---
 
+[v1.0.1]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.0

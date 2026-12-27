@@ -1,4 +1,4 @@
-var CACHE = 'rltactic-v1.0.0';
+var CACHE = 'rltactic-v1.0.1';
 var ASSETS = ['./', './index.html', './manifest.json', './icon.png', './icon-192.png'];
 
 self.addEventListener('install', function (e) {

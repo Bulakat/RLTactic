@@ -178,7 +178,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
   </div>
 </aside>
 </div>
-<footer class="foot">RLTactic v1.0.0 · <a href="https://github.com/Bulakat/RLTactic/releases/tag/v1.0.0" target="_blank" rel="noopener">Release notları</a> · <a href="https://github.com/Bulakat/RLTactic" target="_blank" rel="noopener">GitHub</a></footer>
+<footer class="foot">RLTactic v1.0.1 · <a href="https://github.com/Bulakat/RLTactic/releases/tag/v1.0.1" target="_blank" rel="noopener">Release notları</a> · <a href="https://github.com/Bulakat/RLTactic" target="_blank" rel="noopener">GitHub</a></footer>
 </main>
 
 <!-- PRO IQ PANEL -->
@@ -256,7 +256,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       p_name: "İsim", p_role: "Rol",
       fab_btn: "🤖 Pro IQ Asistanı",
       drawer_title: "Pro IQ Taktik Asistanı",
-      ai_welcome: "Merhaba! Ben RLCS, SSL maçları, double reset, flip reset, wave dash gibi tüm mekanikler ve gelişmiş gamesense ile eğitilmiş Pro IQ koçuyum. Ne öğrenmek veya geliştirmek istiyorsun?",
+      ai_welcome: "Merhaba! Ben Pro IQ koçun. Tahtadaki konumları görerek cevap veririm — örn: 'şu an rotasyonum nasıl?', 'speedflip nasıl atılır?', 'kickoff'ta 2. adam ne yapmalı?' diye sor. Çevrimdışıyken bile çalışırım.",
       chat_ph: "Pro IQ'ya mekanik veya taktik sor...",
       chat_send: "Gönder"
     },
@@ -283,7 +283,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       p_name: "Name", p_role: "Role",
       fab_btn: "🤖 Pro IQ Assistant",
       drawer_title: "Pro IQ Tactical Assistant",
-      ai_welcome: "Hello! I am your Pro IQ expert coach, fully trained on RLCS, SSL gameplay, mechanics (double resets, wave dashes), and advanced gamesense. Ask me anything!",
+      ai_welcome: "Hi! I'm your Pro IQ coach. I answer based on the positions on the board — try 'how is my rotation right now?', 'how do I speedflip?', or 'what should the 2nd man do on kickoff?'. I even work offline.",
       chat_ph: "Ask Pro IQ for mechanics or tactics...",
       chat_send: "Send"
     }
@@ -1111,6 +1111,113 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     return text.replace(/[*_`#]/g, '').trim();
   }
 
+  // --- PRO IQ YEREL UZMAN BEYNİ (çevrimdışı, tahta-duyarlı) ---
+  var KB = [
+    {k:["rotasyon","rotation","rotate","3. adam","3rd","üçüncü adam","ucuncu adam","arka direk","back post","çift commit","double commit"],
+     tr:"Rotasyonun kalbi: 3. adam (topa en uzak oyuncu) ne topa dalar ne de kaleyi boş bırakır.\n• Topa en yakın adam baskıya gider, diğerleri kanada açılıp pas opsiyonu olur.\n• Top kaybedilince en uzaktaki adam hemen kaleye dönüp arka direğe (back post) yerleşir; diğer adam geciktirerek (shadow) zaman kazandırır.\n• Çift commit (iki kişinin aynı topa dalması) en büyük hata: top rakipteyken ikinci adam topa dalmaz.\n• Hücumda 3. adam yayda bekler: savunma rebound'unu ve kontra atağı keser, kaleye dönük durur.\n• Rol sabit mevki değildir; top yön değiştirdikçe '3. adam' da değişir.",
+     en:"The heart of rotation: the 3rd man (furthest from the ball) neither dives at the ball nor leaves the net open.\n• The closest player presses; the others spread wide as passing options.\n• When possession is lost, the furthest player sprints back to the back post; the second man delays (shadows) to buy time.\n• Double commits (two players diving at the same ball) are the biggest mistake: never challenge as second man when the opponent has the ball.\n• On attack the 3rd man waits at the top of the arc: cuts rebounds and counters, facing his own net.\n• Roles aren't fixed positions; '3rd man' changes as the play direction changes."},
+    {k:["kickoff","başlama","baslama","kick-off","kick off"],
+     tr:"Kickoff planı:\n• 1. adam: diagonal vuruşta speedflip/düz temas; takım arkadaşın gerideyse yavaşlatıp (delay) rakibi ikilemde bırak — sahte vuruş rakibin zamanlamasını bozar.\n• 2. adam: boost alıp arkaya geç veya cheat up ile topun gideceği hatta bekle; top rakibe giderse ilk müdahaleye hazır ol.\n• 3. adam: küçük padleri topla, kaleyi koruyacak orta-arka pozisyona geç.\n• Kaybedilen kickoff'ta kimse ilk 2 saniye topu kovalamaz; önce savunma hattı kurulur.",
+     en:"Kickoff plan:\n• 1st man: diagonal kickoff with a speedflip/direct hit; if your teammate stays back, delay/fake it to put the opponent in two minds.\n• 2nd man: take boost and drop back, or cheat up into the lane the ball will go; be ready for the first touch if it goes to them.\n• 3rd man: scoop small pads and take a mid-back defensive position.\n• After a lost kickoff nobody chases for the first 2 seconds; set the defensive line first."},
+    {k:["boost","benzin","pad","100'e","yüzlük","starve"],
+     tr:"Boost yönetimi:\n• Büyük boostlar (100) sabit noktalarda, küçük padler (12) çok daha sık — çoğu pozisyonda padler yeter.\n• Rakibin büyük boost'unu starve et: onların 100'ünü kontrol edersen benzinleri biter, baskı kurarsın.\n• Topu kaybedince ilk iş 100'e koşmak değil; önce savunma pozisyonu, yolda pad topla.\n• Boostsuz adam tek başına challenge yapmaz; durur, gölge savunma (shadow) yapar.\n• 3. adamsan boost çizgisinde kal: rebound da pad de aynı hatta.",
+     en:"Boost management:\n• Big pads (100) are fixed spots; small pads (12) are far more common — pads are enough in most positions.\n• Starve the opponent's big boost: control their 100 and their tank stays empty, so you can press.\n• When you lose the ball, don't sprint for a 100 first; take a defensive position and scoop pads on the way.\n• A boostless player never solo-challenges; he holds position and shadows.\n• As 3rd man stay on the boost line: rebounds and pads live on the same lane."},
+    {k:["shadow","gölge savunma","golge savunma","challenge","baskı","baski","press","yapış","yapis"],
+     tr:"Shadow savunma ve challenge:\n• Shadow: topu taşıyan rakibe dik üstüne gitme; 2-3 metre mesafede, ona dönük, geri geri sür. Amaç şut vermeden hata yaptırmak.\n• Challenge anı: rakip topu ayağından açtığında, boostu yetersizken veya sana yan dönükken. Yanlış/erken challenge = arkası boş.\n• Flick yememek için son temasta mesafeyi koru; fake challenge ile rakibi erken şuta zorla.\n• Takımlıda ikinci adam aynı anda challenge'a girmez; tek baskı, çift commit yok.",
+     en:"Shadow defence and challenges:\n• Shadow: don't drive straight at the ball carrier; stay 2-3 metres away, facing him, reversing. Force a mistake without giving a shot.\n• Challenge timing: when the opponent touches the ball away from his car, is low on boost, or is side-on to you. A wrong challenge leaves the net open.\n• Against flicks keep your distance for the last touch; fake-challenge to force an early shot.\n• In teams the second man never challenges at the same time: one presser, no double commits."},
+    {k:["speedflip","speed flip","hızlı flip","hizli flip"],
+     tr:"Speedflip adımları:\n• Flip'i ileri-çapraz (yaklaşık saat 11 yönüne) at.\n• Flip'in ilk anında stick'i tam tersine çekip cancel'la; arabanın burnu aşağı bakarken powerslide'a bas.\n• Hava pitch'ini yere paralel tut; inişte 2200+ hıza (neredeyse supersonic) ulaşmalısın.\n• Alıştırma: boş sahada boost'suz düz çizgide dene, oturunca kickoff'ta kullan. En sık hata: cancel'i geç yapmak veya powerslide'ı erken bırakmak.",
+     en:"Speedflip steps:\n• Flip diagonally forward (roughly to 11 o'clock).\n• Immediately cancel by pulling the stick fully back; hit powerslide while the nose points down.\n• Keep the car's pitch parallel to the ground; you should land at ~2200 speed (near supersonic).\n• Practice boostless in a straight line in freeplay, then use it on kickoffs. Most common mistakes: cancelling too late or releasing powerslide too early."},
+    {k:["flip reset","double reset","çift reset","cift reset","reset at","reset yap"],
+     tr:"Flip reset / double reset:\n• Flip reset: topu arabanın karnına değdirip flip hakkını geri kazan; temas edince hemen flip basma, bekle.\n• Double reset: ilk temasta flip bas, havada ikinci kez topa dokunup yön ver.\n• Çalışma sırası: topu sektirip pop-up → karna temas → flip'le şut. Bu maç mekaniği değil, antrenman mekaniği; maçta yalnızca pozisyon tamamen müsaitse dene.",
+     en:"Flip reset / double reset:\n• Flip reset: touch the ball with your car's belly to regain your flip; don't flip instantly on contact, wait.\n• Double reset: flip on the first touch, then touch the ball again in the air to redirect it.\n• Practice order: pop the ball up → belly contact → flip shot. This is a training mechanic, not a match one — only attempt it when the play is completely open."},
+    {k:["wave dash","wavedash"],
+     tr:"Wave dash:\n• Düşük hızda arabanın ön burnunu yere sürterek köşeye 45° flip at; araba kayarak hızlanır.\n• İnişte hemen boost/powerslide ile yön ver. Kickoff sonrası veya boost çalma rotasında zaman kazandırır.\n• Havadayken çok erken flip atarsan takla atarsın — önce burnun yere değecek.",
+     en:"Wave dash:\n• At low speed, flip diagonally (45°) with the nose digging into the ground; the car skips along the floor and gains speed.\n• Immediately steer with boost/powerslide on landing. Saves time after kickoffs or when rotating to steal boost.\n• Flip too early in the air and you barrel-roll — the nose must touch first."},
+    {k:["half flip","halfflip"],
+     tr:"Half flip:\n• Geriye giderken arkaya flip atarken flip'in ortasında stick'i ileri çek ve powerslide bas; araba ileri yöne dönerek çıkar.\n• Az boostla kaleye dönüşlerde ve challenge sonrası kaçışta ~0.3 saniye kazandırır — SSL dönüşlerinin standardı budur.",
+     en:"Half flip:\n• While flipping backwards, pull the stick forward mid-flip and hold powerslide; the car lands facing forward.\n• Saves ~0.3s on low-boost rotations back to net and escapes after challenges — this is the SSL standard recovery."},
+    {k:["air dribble","ceiling","tavan","tavandan"],
+     tr:"Air dribble / tavan:\n• Topu burnunda yumuşak taşı; her dokunuşta boost'u tek tek (feather) ver, topu ezme.\n• Tavandan: topu tavana yapıştır, araba tavana dönünce top yapışır; düşerken altına girip sür.\n• Önce yer mekanikleri (dribble, flick, pop-up) oturmalı; havaya aceleyle çıkılırsa sadece boost harcarsın.",
+     en:"Air dribble / ceiling:\n• Carry the ball softly on your nose; feather boost on every touch instead of holding it.\n• Ceiling: stick the ball to the ceiling, drive upside-down onto it, then drop with it and get underneath.\n• Master ground mechanics (dribble, flicks, pop-ups) first; jumping into the air early just wastes boost."},
+    {k:["1v1","birebir","solo","tek tek"],
+     tr:"1v1 oyunu:\n• Orta saha kontrolü ve rakibin boost'unu kısmak, skor açgözlülüğünden önemli.\n• Rakip gerideyse baskı yap, öndeyse topu üstüne sürme — fake challenge ile şuta zorla.\n• Gerideyken 100'e koşup kaleyi boş bırakma; padlerle dön.\n• Flick savunması: mesafeyi koru, rakibin son dokunuşunda zıpla ya da kaç; her topa atlama.",
+     en:"1v1 game:\n• Midfield control and boost denial matter more than greedy scoring.\n• Press when your opponent is deep; when he's upfield, don't dribble straight at him — fake-challenge to force his shot.\n• Don't leave an open net to chase a 100; rotate back collecting pads.\n• Flick defence: keep distance, jump or bail on his final touch; don't dive at every ball."},
+    {k:["gamesense","oyun aklı","oyun aklı","positioning","pozisyon","konum"],
+     tr:"Gamesense çekirdeği:\n• Her an 3 soru: Topa en yakın ben miyim? Kalem savunuluyor mu? Bir sonraki hamlem ne?\n• Takımdayken boş koşma, pas opsiyonu ol (geniş açı). Rakipteyken dalmadan önce 'arkamda kim var' diye bak.\n• SSL oyuncuları çoğu pozisyonda 30-50 boostla oynar; konum her şeyden önce gelir.\n• Net çağrılar ('top bende', 'sen git', 'gerideyim') çift commit'i yok eder.",
+     en:"Gamesense core:\n• Three questions at all times: Am I closest to the ball? Is my net covered? What's my next move?\n• With possession, don't run aimlessly — be a passing option (wide). Without it, check who is behind you before diving.\n• SSL players play most possessions on 30-50 boost; positioning comes first.\n• Clear comms ('mine', 'you go', 'I'm back') eliminate double commits."},
+    {k:["fake","sahte"],
+     tr:"Fake'ler:\n• Fake challenge: vuracak gibi yapıp son anda dön — rakip panik şut atar ya da topu ayağından açar.\n• Kickoff fake'i ve flick fake'i de aynı mantık: rakibin zamanlamasını bozmak.\n• Fake, rakibin ilk hamleyi yapmasına izin verip senin arkandan gelen ikinci hamleyle cezalandırmaktır; plansız fake = bedava top kaybı.",
+     en:"Fakes:\n• Fake challenge: shape to strike, then bail at the last moment — the opponent panics into an early shot or gives the ball away.\n• Kickoff fakes and flick fakes work on the same idea: break the opponent's timing.\n• A fake lets the opponent commit first so your second action punishes him; a planless fake is a free turnover."},
+    {k:["powerslide","power slide","powerslide cut"],
+     tr:"Powerslide:\n• Powerslide cut: top yandan gelirken kısa powerslide basıp yön değiştir; topu durdurmadan rakibi şaşırtan yöne çevirirsin.\n• Düşük hızda dönüşlerde kısa basmak dönüşü hızlandırır; uzun basmak hız kaybettirir.",
+     en:"Powerslide:\n• Powerslide cut: tap powerslide as the ball arrives from the side to redirect it without killing its speed, wrong-footing the opponent.\n• Short taps sharpen low-speed turns; holding it bleeds speed."}
+  ];
+
+  function playerLabel(id, tm, lang){
+    var L = labels[id] || {};
+    if(L.n && L.n.trim()) return L.n.trim() + (L.r && L.r.trim() ? " (" + L.r.trim() + ")" : "");
+    var pre = lang === "en" ? (tm === "b" ? "Blue " : "Orange ") : (tm === "b" ? "Mavi " : "Turuncu ");
+    return pre + id.charAt(1);
+  }
+
+  function boardAnalysis(lang){
+    var tr = (lang || curLang) === "tr";
+    var out = [tr ? "Tahtadaki mevcut durum:" : "Current board state:"];
+    ["b","o"].forEach(function(tm){
+      var ids = [];
+      for(var i = 1; i <= mode; i++) ids.push(tm + i);
+      ids.sort(function(a, c){ return dist(a) - dist(c); });
+      var team = tr ? (tm === "b" ? "Mavi takım" : "Turuncu takım") : (tm === "b" ? "Blue team" : "Orange team");
+      out.push(team + ": " + ids.map(function(id, i){ return (i + 1) + ". " + playerLabel(id, tm, tr ? "tr" : "en"); }).join(" · "));
+      var last = ids[ids.length - 1];
+      if(mode >= 3) out.push("  → " + (tr ? "3. adam " : "3rd man ") + playerLabel(last, tm, tr ? "tr" : "en") + (tr ? ": topa dalma, kaleye dönüp arka direği koru, rebound'u bekle." : ": don't dive at the ball — get back to the back post and wait for the rebound."));
+      else if(mode === 2) out.push("  → " + (tr ? "Savunan adam " : "Defending man ") + playerLabel(last, tm, tr ? "tr" : "en") + (tr ? ": ilk adamda challenge varken sen kaleyi kapat, ikinci dalış yok." : ": while the first man challenges, you cover the net — no second dive."));
+      else out.push("  → " + (tr ? "1v1: tek adamsın; topa yakınsın, arkanda kimse yok — riske girmeden önce boost ve mesafeni kontrol et." : "1v1: you're alone; check your boost and distance before taking risks."));
+    });
+    return out.join("\n");
+  }
+
+  function answerLang(q){
+    var t = q || "";
+    if(/[şğüöçıİ]/.test(t)) return "tr";
+    var ql = normQ(t);
+    if(/\b(how|what|should|when|where|why|explain|tell me|can you|the|my|me)\b/.test(ql)) return "en";
+    return curLang;
+  }
+
+  function normQ(s){ return (s || "").toLocaleLowerCase("tr-TR"); }
+
+  function matchTopic(q){
+    var ql = normQ(q), best = null, score = 0;
+    KB.forEach(function(item){
+      var s = 0;
+      item.k.forEach(function(k){ if(ql.indexOf(normQ(k)) !== -1) s++; });
+      if(s > score){ score = s; best = item; }
+    });
+    return score > 0 ? best : null;
+  }
+
+  function localAnswer(q){
+    var ql = normQ(q);
+    var lang = answerLang(q);
+    var boardQ = /(tahta|şu an|su an|kim|nerede|durum|board|current)/.test(ql);
+    var topic = matchTopic(q);
+    if(boardQ && !topic) return boardAnalysis(lang);
+    if(boardQ && topic) return boardAnalysis(lang) + "\n\n" + topic[lang];
+    if(topic) return topic[lang];
+    return null;
+  }
+
+  function fallbackAnswer(q){
+    var lang = answerLang(q);
+    var tr = lang === "tr";
+    return boardAnalysis(lang) + "\n\n" +
+      (tr
+        ? "Bu konuyu çevrimiçi asistana da soramadım (bağlantı/kota), ama tahta üzerinden genel planın:\n• Topa en yakın adam baskıya gider, diğerleri savunma hattını ve pas opsiyonlarını kurar.\n• Top kaybedilirse önce kaleye dönülür; boost yolda toplanır.\n• Şunları sorabilirsin: rotasyon, kickoff, boost yönetimi, shadow savunma, speedflip, half flip, wave dash, flip reset, 1v1 taktikleri, gamesense."
+        : "I couldn't reach the online assistant for this one (connection/quota), but from the board your general plan is:\n• Closest man presses; everyone else sets the defensive line and passing options.\n• When possession is lost, get back to net first; scoop boost on the way.\n• You can ask me about: rotation, kickoffs, boost management, shadow defence, speedflip, half flip, wave dash, flip resets, 1v1 tactics, gamesense.");
+  }
+
   async function sendAiMessage(){
     var text = aiInput.value.trim();
     if(!text || aiSend.disabled) return;
@@ -1122,6 +1229,17 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     aiChatBody.appendChild(uMsg);
     aiInput.value = "";
     aiChatBody.scrollTop = aiChatBody.scrollHeight;
+
+    var local = localAnswer(text);
+    if(local){
+      var lm = document.createElement("div");
+      lm.className = "msg ai";
+      lm.textContent = local;
+      aiChatBody.appendChild(lm);
+      aiChatBody.scrollTop = aiChatBody.scrollHeight;
+      aiSend.disabled = false;
+      return;
+    }
 
     var loadingMsg = document.createElement("div");
     loadingMsg.className = "msg ai";
@@ -1139,24 +1257,18 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
 
       var promptMsg = "Current Language: " + curLang + "\nBoard state: " + JSON.stringify(contextState) + "\n\nUser Question: " + text;
 
-      var response = await fetch("https://text.pollinations.ai/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          messages: [
-            { 
-              role: "system", 
-              content: "You are Pro IQ, an elite Rocket League tactical and mechanical coach. You are trained on thousands of professional RLCS matches and Super Sonic Legend (SSL) gameplay. You deeply understand advanced mechanics including double resets, flip resets, ceiling pinches, wave dashes, speed flips, half flips, air dribbles, and power slide cuts. You also master advanced gamesense, positioning, boost management, challenge timing, and rotation theory. Never use personal names or user memory. Provide precise, professional coaching insights without markdown asterisks (* or **)." 
-            },
-            { role: "user", content: promptMsg }
-          ],
-          model: "openai"
-        })
-      });
+      var instruction = "You are Pro IQ, an elite Rocket League coach (RLCS/SSL level). Answer precisely and concretely for the given board state, in the language code given. Use short bullet lines starting with '•'. No markdown symbols (*, #, `), no asterisks at all. Max ~180 words.\n\n";
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ try { ctrl.abort(); } catch(_){} }, 15000) : null;
+      var response = await fetch(
+        "https://text.pollinations.ai/" + encodeURIComponent(instruction + promptMsg) + "?model=openai",
+        ctrl ? {signal: ctrl.signal} : undefined
+      );
+      if(timer) clearTimeout(timer);
 
       if(!response.ok) throw new Error("AI request failed: " + response.status);
-      var reply = await response.text();
-      reply = cleanMarkdown(reply);
+      var reply = cleanMarkdown(await response.text());
+      if(!reply || reply.length < 12) throw new Error("Empty AI reply");
 
       if(loadingMsg.parentNode) loadingMsg.parentNode.removeChild(loadingMsg);
       var aMsg = document.createElement("div");
@@ -1170,9 +1282,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       if(loadingMsg.parentNode) loadingMsg.parentNode.removeChild(loadingMsg);
       var errDiv = document.createElement("div");
       errDiv.className = "msg ai";
-      errDiv.textContent = curLang === "tr" 
-        ? "RLCS ve SSL standartlarında mekanik veya oyun aklı (gamesense) analizi için sorunu detaylandırabilirsin." 
-        : "You can specify your mechanic or gamesense question for RLCS and SSL standard analysis.";
+      errDiv.textContent = fallbackAnswer(text);
       aiChatBody.appendChild(errDiv);
       aiChatBody.scrollTop = aiChatBody.scrollHeight;
       aiSend.disabled = false;

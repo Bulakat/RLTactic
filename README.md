@@ -18,7 +18,7 @@ RLTactic is a fast, lightweight, and easy-to-use tactical board designed for Roc
 - **🏃 Real-Time Rotation:** View dynamic rotation sequences automatically calculated based on player positions relative to the ball and goal.
 - **🎬 Animation & Export:** Create step-by-step animations (tokens *and* drawings), play them back, and export as **PNG** image or **WebM video**.
 - **💾 Save & Load:** Save tactics locally with thumbnails, and share them with a compact **tactic code** you can paste anywhere.
-- **🤖 Pro IQ Assistant:** Built-in AI coach panel that knows the current board state.
+- **🤖 Pro IQ Assistant:** Built-in coach panel with a local expert brain — it reads the live board (who is 1st/3rd man, distances), answers rotation/kickoff/boost/mechanics questions concretely, and works fully offline.
 - **⌨️ Keyboard Shortcuts:** `V` move, `P` pen, `A` arrow, `R` rectangle, `C` circle, `E` eraser, `Space` play/stop.
 
 ---
@@ -43,7 +43,7 @@ RLTactic, Rocket League oyuncuları ve koçları için tasarlanmış basit, hız
 - **🏃 Otomatik Rotasyon:** Oyuncuların topa ve kaleye olan mesafelerine göre anlık rotasyon sırasını görün.
 - **🎬 Animasyon & Dışa Aktarım:** Adımlar hem oyuncu konumlarını hem çizimleri kaydeder; **PNG** görsel veya **WebM video** olarak indirin.
 - **💾 Kayıt Sistemi:** Taktikleri küçük önizlemeleriyle kaydedin ve taşınabilir bir **taktik kodu** ile paylaşın.
-- **🤖 Pro IQ Asistanı:** Tahtanın o anki durumunu bilen yerleşik yapay zekâ koç paneli.
+- **🤖 Pro IQ Asistanı:** Yerel uzman beyinli koç paneli — tahtadaki canlı konumları okur (kim 1./3. adam, mesafeler), rotasyon/kickoff/boost/mekanik sorularına somut cevap verir ve tamamen çevrimdışı çalışır.
 - **⌨️ Klavye Kısayolları:** `V` taşı, `P` kalem, `A` ok, `R` kare, `C` daire, `E` silgi, `Boşluk` oynat/durdur.
 
 ---
