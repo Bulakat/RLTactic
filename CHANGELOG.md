@@ -3,6 +3,21 @@
 All notable changes to RLTactic are documented here.
 Bu dosyada RLTactic'in tüm önemli değişiklikleri yer alır.
 
+## [v1.0.2] - 2026-12-27
+
+### Fixed / Düzeltildi
+- **Conversation handling**: greetings ("selam", "hi"), thanks, "who are
+  you", help and goodbye are now answered locally and briefly instead of
+  being sent to the flaky online API (which used to ramble back in long
+  English). A greeting combined with a question ("selam, kickoff'ta ne
+  yapmalıyım?") keeps the greeting and still answers the question.
+- Online replies in the wrong language or excessively long are now
+  rejected/truncated in favour of the smart local answer.
+- New short welcome message plus quick-prompt chips (rotation, kickoff,
+  speedflip, boost) under the chat input.
+
+---
+
 ## [v1.0.1] - 2026-12-27
 
 ### Fixed / Düzeltildi
@@ -56,5 +71,6 @@ handlers attached and did nothing. They're all fixed now.
 
 ---
 
+[v1.0.2]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.2
 [v1.0.1]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.1
 [v1.0.0]: https://github.com/Bulakat/RLTactic/releases/tag/v1.0.0
