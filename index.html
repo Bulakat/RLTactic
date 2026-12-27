@@ -2,10 +2,17 @@
 <html lang="tr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="description" content="RLTactic — Rocket League taktik tahtası: 1v1/2v2/3v3 dizilimler, kickoff'lar, çizim araçları, animasyon adımları, PNG/Video dışa aktarım ve taktik paylaşım kodları. Tarayıcıda çalışır, kurulum gerekmez.">
+<meta property="og:title" content="RLTactic — Rocket League Taktik Tahtası">
+<meta property="og:description" content="1v1/2v2/3v3 taktik tahtası: kickoff dizilimleri, çizim araçları, animasyon ve dışa aktarım. Kurulum gerektirmez.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bulakat.github.io/RLTactic/">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>RLTactic - Pro IQ Center</title>
+<title>RLTactic — Rocket League Taktik Tahtası</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#000000">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,700&display=swap">
@@ -26,7 +33,10 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 button,input,select,textarea{font:inherit;color:var(--ink);min-height:42px}
 button{cursor:pointer;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel);transition:transform .08s}
 button:active{transform:scale(.97)}
-button:focus, input:focus, select:focus, textarea:focus{outline:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin:16px 0 4px}
+.foot a{color:var(--mute)}
+kbd{background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-family:inherit;font-size:11px}
 input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);width:100%}
 .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;border-radius:11px;min-height:38px;padding:6px 14px;font-weight:600}
@@ -81,7 +91,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
 <header>
   <span class="logo">RLTactic <span>PRO IQ</span></span>
   <div class="top-right">
-    <button id="bDownloadApp" class="top-btn">📥 Yükle</button>
+    <button id="bDownloadApp" class="top-btn" data-i18n="dl_app">📥 Yükle</button>
     <button id="bLang" class="top-btn">TR / EN</button>
   </div>
 </header>
@@ -97,7 +107,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
 <div class="layout">
 <div class="main">
   <div class="stage">
-    <canvas id="cvs" width="1000" height="640"></canvas>
+    <canvas id="cvs" width="1000" height="640" role="img" aria-label="Rocket League taktik sahası" data-i18n-aria="canvas_aria"></canvas>
   </div>
 
   <div class="panel" style="margin-top:10px">
@@ -107,6 +117,8 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
         <button class="tl" data-t="pen" data-i18n="tl_pen">Kalem</button>
         <button class="tl" data-t="arrow" data-i18n="tl_arrow">Ok</button>
         <button class="tl" data-t="rect" data-i18n="tl_rect">Kare</button>
+        <button class="tl" data-t="circle" data-i18n="tl_circle">Daire</button>
+        <button class="tl" data-t="eraser" data-i18n="tl_erase">Silgi</button>
       </div>
     </div>
     <div class="grp">
@@ -116,12 +128,13 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
         <button class="wd" data-w="9" data-i18n="wd_thick">Kalın</button>
       </div>
       <div style="display:flex;gap:6px;align-items:center">
-        <button class="sw on" data-c="#ffffff" style="background:#fff"></button>
-        <button class="sw" data-c="#ffd400" style="background:#ffd400"></button>
-        <button class="sw" data-c="#00e5ff" style="background:#00e5ff"></button>
-        <button class="sw" data-c="#ff5ca8" style="background:#ff5ca8"></button>
+        <button class="sw on" data-c="#ffffff" style="background:#fff" aria-label="Beyaz" title="Beyaz"></button>
+        <button class="sw" data-c="#ffd400" style="background:#ffd400" aria-label="Sarı" title="Sarı"></button>
+        <button class="sw" data-c="#00e5ff" style="background:#00e5ff" aria-label="Camgöbeği" title="Camgöbeği"></button>
+        <button class="sw" data-c="#ff5ca8" style="background:#ff5ca8" aria-label="Pembe" title="Pembe"></button>
       </div>
       <button id="bUndo" data-i18n="btn_undo" disabled>Geri al</button>
+      <button id="bRedo" data-i18n="btn_redo" disabled>Yinele</button>
       <button id="bClear" class="ghost" data-i18n="btn_clear">Temizle</button>
       <button id="bReset" class="ghost" data-i18n="btn_reset">Sıfırla</button>
     </div>
@@ -134,10 +147,11 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
       <button id="bUpd" data-i18n="btn_upd">Güncelle</button>
       <button id="bDel" data-i18n="btn_del">Adım sil</button>
       <button id="bPlay" class="cta" data-i18n="btn_play">Oynat</button>
-      <button id="bGif" data-i18n="b_gif">GIF</button>
+      <button id="bGif" data-i18n="b_gif">Video</button>
       <button id="bFclr" class="ghost" data-i18n="btn_fclr">Hepsini sil</button>
     </div>
     <div class="chips" id="chips"></div>
+    <p class="hint" style="margin:8px 0 0" data-i18n="hints_shortcuts">Kısayollar: Ctrl+Z geri al, Ctrl+Shift+Z yinele, V taşı, P kalem, A ok, R kare, C daire, E silgi, Boşluk oynat/durdur</p>
   </div>
 </div>
 
@@ -155,6 +169,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
     <h3 data-i18n="h_saved">Kayıtlı Taktikler</h3>
     <div class="save"><input id="sname" maxlength="30" data-i18n-ph="ph_name" placeholder="Taktik adı"><button id="bSave" data-i18n="btn_save">Kaydet</button></div>
     <div class="save"><input id="tcode" maxlength="5000" data-i18n-ph="ph_code" placeholder="Taktik kodu yapıştır"><button id="bLoadCode" class="ghost" data-i18n="btn_loadcode">Kodu Yükle</button></div>
+    <button id="bShareCode" class="ghost" style="width:100%" data-i18n="btn_sharecode">Mevcut taktiğin kodunu oluştur</button>
     <div id="lib"></div>
   </div>
   <div class="panel">
@@ -163,6 +178,7 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
   </div>
 </aside>
 </div>
+<footer class="foot">RLTactic v1.0.0 · <a href="https://github.com/Bulakat/RLTactic/releases/tag/v1.0.0" target="_blank" rel="noopener">Release notları</a> · <a href="https://github.com/Bulakat/RLTactic" target="_blank" rel="noopener">GitHub</a></footer>
 </main>
 
 <!-- PRO IQ PANEL -->
@@ -219,11 +235,18 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
   var dict = {
     tr: {
       kickoff: "Yeni kickoff",
-      tl_move: "Taşı", tl_pen: "Kalem", tl_arrow: "Ok", tl_rect: "Kare",
+      dl_app: "📥 Yükle", canvas_aria: "Rocket League taktik sahası",
+      tl_move: "Taşı", tl_pen: "Kalem", tl_arrow: "Ok", tl_rect: "Kare", tl_circle: "Daire", tl_erase: "Silgi",
+      btn_redo: "Yinele", btn_sharecode: "Mevcut taktiğin kodunu oluştur",
+      hints_shortcuts: "Kısayollar: Ctrl+Z geri al, Ctrl+Shift+Z yinele, V taşı, P kalem, A ok, R kare, C daire, E silgi, Boşluk oynat/durdur",
+      alerts_steps: "Oynatmak için en az 2 adım ekle", alert_invalid_code: "Geçersiz taktik kodu — kodu tam olarak yapıştırdığından emin ol.",
+      alert_video_unsupported: "Tarayıcın video kaydını desteklemiyor. PNG dışa aktarımı kullanabilirsin.",
+      alert_saved: "Taktik kaydedildi!", alert_code_ready: "Kod oluşturuldu ve kopyalandı.",
+      btn_load: "Yükle", btn_delete: "Sil", default_tactic: "Taktik",
       wd_thin: "İnce", wd_mid: "Orta", wd_thick: "Kalın",
       btn_undo: "Geri al", btn_clear: "Temizle", btn_reset: "Sıfırla",
       h_anim: "Animasyon", btn_add: "Adım ekle", btn_upd: "Güncelle", btn_del: "Adım sil",
-      btn_play: "Oynat", btn_stop: "Durdur", b_gif: "GIF", btn_fclr: "Hepsini sil",
+      btn_play: "Oynat", btn_stop: "Durdur", b_gif: "Video (WebM)", btn_fclr: "Hepsini sil",
       h_players: "Oyuncular", h_rotation: "Rotasyon", tm_blue: "Mavi takım", tm_orange: "Turuncu takım",
       h_saved: "Kayıtlı Taktikler", ph_name: "Taktik adı", ph_code: "Taktik kodu yapıştır", btn_save: "Kaydet", btn_loadcode: "Kodu Yükle",
       h_export: "Dışa Aktar", btn_png: "PNG İndir",
@@ -239,11 +262,18 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     },
     en: {
       kickoff: "New Kickoff",
-      tl_move: "Move", tl_pen: "Pen", tl_arrow: "Arrow", tl_rect: "Square",
+      dl_app: "📥 Install", canvas_aria: "Rocket League tactics pitch",
+      tl_move: "Move", tl_pen: "Pen", tl_arrow: "Arrow", tl_rect: "Square", tl_circle: "Circle", tl_erase: "Eraser",
+      btn_redo: "Redo", btn_sharecode: "Generate code for current tactic",
+      hints_shortcuts: "Shortcuts: Ctrl+Z undo, Ctrl+Shift+Z redo, V move, P pen, A arrow, R square, C circle, E eraser, Space play/stop",
+      alerts_steps: "Add at least 2 steps to play", alert_invalid_code: "Invalid tactic code — make sure you pasted the full code.",
+      alert_video_unsupported: "Your browser doesn't support video recording. You can use PNG export instead.",
+      alert_saved: "Tactic saved!", alert_code_ready: "Code generated and copied.",
+      btn_load: "Load", btn_delete: "Delete", default_tactic: "Tactic",
       wd_thin: "Thin", wd_mid: "Mid", wd_thick: "Thick",
       btn_undo: "Undo", btn_clear: "Clear", btn_reset: "Reset",
       h_anim: "Animation", btn_add: "Add Step", btn_upd: "Update", btn_del: "Delete Step",
-      btn_play: "Play", btn_stop: "Stop", b_gif: "GIF", btn_fclr: "Clear All",
+      btn_play: "Play", btn_stop: "Stop", b_gif: "Video (WebM)", btn_fclr: "Clear All",
       h_players: "Players", h_rotation: "Rotation", tm_blue: "Blue Team", tm_orange: "Orange Team",
       h_saved: "Saved Tactics", ph_name: "Tactic Name", ph_code: "Paste tactic code", btn_save: "Save", btn_loadcode: "Load Code",
       h_export: "Export", btn_png: "Download PNG",
@@ -306,6 +336,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     }
     tokens["ball"] = {x:500, y:320};
   }
+  ALL.forEach(function(id){ if(!tokens[id] || typeof tokens[id].x !== "number" || typeof tokens[id].y !== "number") tokens[id] = {x:500, y:320}; });
   if(!savedState || !Object.keys(tokens).length) resetForm(mode);
 
   function updKo(){
@@ -480,31 +511,78 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     c.fill();
   }
 
-  function drawStroke(s){
+  function drawStroke(s, c2){
     if(!s || !s.p || s.p.length < 2) return;
-    ctx.strokeStyle = s.c || "#fff";
-    ctx.lineWidth = s.w || 5;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    var c = c2 || ctx;
+    c.strokeStyle = s.c || "#fff";
+    c.lineWidth = s.w || 5;
+    c.lineCap = "round";
+    c.lineJoin = "round";
     var p = s.p;
     if(s.k === "pen"){
-      ctx.beginPath(); ctx.moveTo(p[0], p[1]);
-      for(var i=2; i<p.length; i+=2) ctx.lineTo(p[i], p[i+1]);
-      ctx.stroke();
+      c.beginPath(); c.moveTo(p[0], p[1]);
+      for(var i=2; i<p.length; i+=2) c.lineTo(p[i], p[i+1]);
+      c.stroke();
     } else {
       var x1 = p[0], y1 = p[1], x2 = p[2] !== undefined ? p[2] : x1, y2 = p[3] !== undefined ? p[3] : y1;
       if(s.k === "rect"){
-        ctx.strokeRect(Math.min(x1,x2), Math.min(y1,y2), Math.abs(x2-x1), Math.abs(y2-y1));
+        c.strokeRect(Math.min(x1,x2), Math.min(y1,y2), Math.abs(x2-x1), Math.abs(y2-y1));
+      } else if(s.k === "circle"){
+        c.beginPath();
+        c.ellipse((x1+x2)/2, (y1+y2)/2, Math.abs(x2-x1)/2, Math.abs(y2-y1)/2, 0, 0, Math.PI * 2);
+        c.stroke();
       } else if(s.k === "arrow"){
-        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke();
         var an = Math.atan2(y2-y1, x2-x1), hl = 12 + (s.w||5)*2.2;
-        ctx.beginPath();
-        ctx.moveTo(x2 - hl * Math.cos(an - 0.45), y2 - hl * Math.sin(an - 0.45));
-        ctx.lineTo(x2, y2);
-        ctx.lineTo(x2 - hl * Math.cos(an + 0.45), y2 - hl * Math.sin(an + 0.45));
-        ctx.stroke();
+        c.beginPath();
+        c.moveTo(x2 - hl * Math.cos(an - 0.45), y2 - hl * Math.sin(an - 0.45));
+        c.lineTo(x2, y2);
+        c.lineTo(x2 - hl * Math.cos(an + 0.45), y2 - hl * Math.sin(an + 0.45));
+        c.stroke();
       }
     }
+  }
+
+  function pointSegDist(px, py, x1, y1, x2, y2){
+    var dx = x2 - x1, dy = y2 - y1, len2 = dx*dx + dy*dy;
+    var tt = len2 ? ((px - x1) * dx + (py - y1) * dy) / len2 : 0;
+    tt = Math.max(0, Math.min(1, tt));
+    return Math.hypot(px - (x1 + tt * dx), py - (y1 + tt * dy));
+  }
+
+  function strokeDist(s, p){
+    var pts = s.p, d = Infinity, i;
+    if(s.k === "pen"){
+      if(pts.length < 4) return Math.hypot(p.x - pts[0], p.y - pts[1]);
+      for(i = 2; i < pts.length; i += 2) d = Math.min(d, pointSegDist(p.x, p.y, pts[i-2], pts[i-1], pts[i], pts[i+1]));
+      return d;
+    }
+    var x1 = pts[0], y1 = pts[1], x2 = pts[2], y2 = pts[3];
+    if(s.k === "arrow") return pointSegDist(p.x, p.y, x1, y1, x2, y2);
+    if(s.k === "rect"){
+      var xa = Math.min(x1, x2), xb = Math.max(x1, x2), ya = Math.min(y1, y2), yb = Math.max(y1, y2);
+      return Math.min(
+        pointSegDist(p.x, p.y, xa, ya, xb, ya), pointSegDist(p.x, p.y, xb, ya, xb, yb),
+        pointSegDist(p.x, p.y, xb, yb, xa, yb), pointSegDist(p.x, p.y, xa, yb, xa, ya));
+    }
+    if(s.k === "circle"){
+      var cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, rx = Math.abs(x2 - x1) / 2, ry = Math.abs(y2 - y1) / 2;
+      for(i = 0; i < 36; i++){
+        var a = i / 36 * Math.PI * 2;
+        d = Math.min(d, Math.hypot(p.x - (cx + rx * Math.cos(a)), p.y - (cy + ry * Math.sin(a))));
+      }
+      return d;
+    }
+    return Infinity;
+  }
+
+  function strokeAt(p){
+    var best = null, bd = Infinity;
+    Object.keys(strokes).forEach(function(id){
+      var s = strokes[id], d = strokeDist(s, p) - (s.w || 5) / 2;
+      if(d < bd){ bd = d; best = id; }
+    });
+    return bd <= 14 ? best : null;
   }
 
   function drawTokens(){
@@ -579,8 +657,9 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
   }
 
   function updHist(){
-    var bUndo = $("bUndo");
+    var bUndo = $("bUndo"), bRedo = $("bRedo");
     if(bUndo) bUndo.disabled = !undo.length;
+    if(bRedo) bRedo.disabled = !redo.length;
   }
   function pushHist(op){
     undo.push(op); if(undo.length>100) undo.shift();
@@ -596,31 +675,64 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     if(op.t==="mv") setTok(op.id, dir<0?op.from:op.to);
     else if(op.t==="tk"){
       var v = dir<0?op.b:op.a;
-      ALL.forEach(function(id){ tokens[id] = {x:v[id].x, y:v[id].y}; });
+      ALL.forEach(function(id){ if(v[id]) tokens[id] = {x:v[id].x, y:v[id].y}; });
+      if(op.sb !== undefined) strokes = clone(dir<0?op.sb:op.sa);
+      saveState(); draw();
+    }
+    else if(op.t==="add"){
+      if(dir<0) delete strokes[op.id]; else strokes[op.id] = op.d;
+      saveState(); draw();
+    }
+    else if(op.t==="strokes"){
+      strokes = clone(dir<0?op.b:op.a);
       saveState(); draw();
     }
   }
 
+  var backupStrokes = null;
   function stopPlay(){
     if(!playing) return;
     playing = false; cancelAnimationFrame(playRaf);
-    tokens = backup; backup = null; draw();
+    if(backup) tokens = backup;
+    backup = null;
+    if(backupStrokes) strokes = backupStrokes;
+    backupStrokes = null;
+    draw();
     var bPlay = $("bPlay");
     if(bPlay) bPlay.textContent = t("btn_play");
+    if(recording && recorder){ try { recorder.stop(); } catch(_){} }
     renderChips();
   }
 
-  var bUndo = $("bUndo");
-  if(bUndo) bUndo.onclick = function(){
+  function doUndo(){
     stopPlay(); var op = undo.pop(); if(!op) return;
     doOp(op, -1); redo.push(op); updHist();
-  };
+  }
+  function doRedo(){
+    stopPlay(); var op = redo.pop(); if(!op) return;
+    doOp(op, 1); undo.push(op); updHist();
+  }
+  var bUndo = $("bUndo");
+  if(bUndo) bUndo.onclick = doUndo;
+  var bRedo = $("bRedo");
+  if(bRedo) bRedo.onclick = doRedo;
 
   if(cvs){
     cvs.addEventListener("contextmenu", function(e){e.preventDefault()});
     cvs.addEventListener("pointerdown", function(e){
       if(drag || cur || playing) return;
       var p = pt(e);
+      if(tool==="eraser"){
+        var hit = strokeAt(p);
+        if(hit){
+          var before = clone(strokes);
+          delete strokes[hit];
+          pushHist({t:"strokes", b:before, a:clone(strokes)});
+          saveState(); draw();
+        }
+        e.preventDefault();
+        return;
+      }
       if(tool==="move"){
         var id = nearest(p); if(!id) return;
         drag = {id:id, dx:tokens[id].x-p.x, dy:tokens[id].y-p.y, from:{x:tokens[id].x, y:tokens[id].y}};
@@ -700,7 +812,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
   each(".sw", function(b){
     b.onclick = function(){
       color = b.getAttribute("data-c");
-      if(tool==="move") setTool("pen");
+      if(tool==="move" || tool==="eraser") setTool("pen");
       each(".sw", function(x){ x.classList.toggle("on", x===b); });
     };
   });
@@ -730,6 +842,10 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     };
   });
 
+  function snapFrame(){ return {p: snap(), s: clone(strokes)}; }
+  function frameTokens(f){ return (f && f.p) ? f.p : f; }
+  function frameStrokes(f){ return (f && f.s) ? f.s : null; }
+
   function renderChips(){
     var box = $("chips"); if(!box) return; box.textContent = "";
     if(!frames.length){ box.textContent = t("no_steps"); return; }
@@ -737,36 +853,49 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       var b = document.createElement("button"); b.className = "chip" + (i===fsel?" on":""); b.textContent = String(i+1);
       b.onclick = function(){
         if(playing) return; fsel = i;
-        var bf = snap();
-        ALL.forEach(function(id){ if(f[id]) tokens[id] = {x:f[id].x, y:f[id].y}; });
-        draw(); pushHist({t:"tk", b:bf, a:snap()}); renderChips(); saveState();
+        var bf = snap(), bs = clone(strokes), ft = frameTokens(f), fs = frameStrokes(f);
+        ALL.forEach(function(id){ if(ft && ft[id]) tokens[id] = {x:ft[id].x, y:ft[id].y}; });
+        if(fs) strokes = clone(fs);
+        draw(); pushHist({t:"tk", b:bf, a:snap(), sb:bs, sa:clone(strokes)}); renderChips(); saveState();
       };
       box.appendChild(b);
     });
   }
 
   var bAdd = $("bAdd");
-  if(bAdd) bAdd.onclick = function(){ if(playing) return; frames.push(snap()); fsel = frames.length-1; renderChips(); saveState(); };
+  if(bAdd) bAdd.onclick = function(){ if(playing) return; frames.push(snapFrame()); fsel = frames.length-1; renderChips(); saveState(); };
   var bUpd = $("bUpd");
-  if(bUpd) bUpd.onclick = function(){ if(playing || fsel<0 || !frames[fsel]) return; frames[fsel] = snap(); saveState(); };
+  if(bUpd) bUpd.onclick = function(){ if(playing || fsel<0 || !frames[fsel]) return; frames[fsel] = snapFrame(); saveState(); };
   var bDel = $("bDel");
   if(bDel) bDel.onclick = function(){
     if(playing || fsel<0 || !frames[fsel]) return;
     frames.splice(fsel, 1); fsel = Math.min(fsel, frames.length-1); renderChips(); saveState();
   };
 
+  var recorder = null, recChunks = [], recording = false;
+  function fileStamp(){ return new Date().toISOString().slice(0,19).replace(/[:T]/g, "-"); }
+  function downloadBlob(blob, name){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 600);
+  }
+
   var bPlay = $("bPlay");
   if(bPlay) bPlay.onclick = function(){
     if(playing){ stopPlay(); return; }
-    if(frames.length<2){ alert(curLang==="tr"?"Oynatmak için en az 2 adım ekle":"Add at least 2 steps to play"); return; }
-    playing = true; backup = clone(tokens); var seq = clone(frames); bPlay.textContent = t("btn_stop");
+    if(frames.length<2){ alert(t("alerts_steps")); return; }
+    playing = true; backup = clone(tokens); backupStrokes = clone(strokes);
+    var seq = clone(frames); bPlay.textContent = t("btn_stop");
     var seg = 0, t0 = performance.now(), DUR = 1300, HOLD = 350;
     function step(now){
       if(!playing) return;
-      var el = Math.max(0, now-t0), a = seq[seg], b = seq[seg+1];
+      var el = Math.max(0, now-t0), a = frameTokens(seq[seg]), b = frameTokens(seq[seg+1]);
+      var fsb = frameStrokes(seq[seg+1]);
+      if(fsb) strokes = clone(fsb);
       var k = Math.min(1, el/DUR), e = k<.5 ? 2*k*k : 1-Math.pow(-2*k+2,2)/2;
       ALL.forEach(function(id){
-        if(a[id] && b[id]) tokens[id] = {x: a[id].x+(b[id].x-a[id].x)*e, y: a[id].y+(b[id].y-a[id].y)*e};
+        if(a && b && a[id] && b[id]) tokens[id] = {x: a[id].x+(b[id].x-a[id].x)*e, y: a[id].y+(b[id].y-a[id].y)*e};
       });
       draw();
       if(el >= DUR+HOLD){ seg++; t0 = now; if(seg >= seq.length-1){ stopPlay(); return; } }
@@ -774,6 +903,202 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     }
     playRaf = requestAnimationFrame(step);
   };
+
+  var bVideo = $("bGif");
+  if(bVideo) bVideo.onclick = function(){
+    if(playing) return;
+    if(frames.length<2){ alert(t("alerts_steps")); return; }
+    if(!("MediaRecorder" in window) || !cvs.captureStream){ alert(t("alert_video_unsupported")); return; }
+    var mime = ["video/webm;codecs=vp9", "video/webm;codecs=vp8", "video/webm"].filter(function(m){
+      try { return MediaRecorder.isTypeSupported(m); } catch(_){ return false; }
+    })[0] || "";
+    try {
+      recChunks = [];
+      recorder = new MediaRecorder(cvs.captureStream(30), mime ? {mimeType: mime} : undefined);
+    } catch(_){ alert(t("alert_video_unsupported")); return; }
+    recorder.ondataavailable = function(ev){ if(ev.data && ev.data.size) recChunks.push(ev.data); };
+    recorder.onstop = function(){
+      recording = false;
+      var b = $("bGif"); if(b) b.textContent = t("b_gif");
+      if(recChunks.length) downloadBlob(new Blob(recChunks, {type: recorder.mimeType || "video/webm"}), "rltactic-" + mode + "v" + mode + "-" + fileStamp() + ".webm");
+      recorder = null; recChunks = [];
+    };
+    recording = true;
+    bVideo.textContent = "⏹ " + t("btn_stop");
+    try { recorder.start(200); } catch(_){ recording = false; bVideo.textContent = t("b_gif"); alert(t("alert_video_unsupported")); return; }
+    bPlay.click();
+  };
+
+  // --- Temizle / Sıfırla / Adımları sil ---
+  var bClear = $("bClear");
+  if(bClear) bClear.onclick = function(){
+    stopPlay();
+    if(!Object.keys(strokes).length) return;
+    var before = clone(strokes);
+    strokes = {};
+    pushHist({t:"strokes", b:before, a:{}}); saveState(); draw();
+  };
+
+  var bReset = $("bReset");
+  if(bReset) bReset.onclick = function(){
+    stopPlay();
+    var bt = clone(tokens), bs = clone(strokes);
+    resetForm(mode); strokes = {};
+    pushHist({t:"tk", b:bt, a:snap(), sb:bs, sa:{}}); saveState(); draw(); updKo();
+  };
+
+  var bFclr = $("bFclr");
+  if(bFclr) bFclr.onclick = function(){
+    if(playing) return;
+    frames = []; fsel = -1; renderChips(); saveState();
+  };
+
+  // --- PNG dışa aktar ---
+  var bPng = $("bPng");
+  if(bPng) bPng.onclick = function(){
+    draw();
+    if(cvs.toBlob) cvs.toBlob(function(b){
+      if(b) downloadBlob(b, "rltactic-" + mode + "v" + mode + "-" + fileStamp() + ".png");
+    }, "image/png");
+  };
+
+  // --- Taktik kütüphanesi (kayıt / yükle / kod paylaş) ---
+  var LIB_KEY = "rltactic_lib_v1";
+  function loadLib(){ try { return JSON.parse(localStorage.getItem(LIB_KEY)) || []; } catch(_){ return []; } }
+  function persistLib(lib){ try { localStorage.setItem(LIB_KEY, JSON.stringify(lib)); } catch(_){} }
+
+  function tacticData(){
+    return {app:"RLTactic", v:1, mode:mode, ko:ko, tokens:clone(tokens), labels:clone(labels), strokes:clone(strokes), frames:clone(frames)};
+  }
+
+  function applyTactic(d){
+    if(!d || d.app !== "RLTactic" || !d.tokens) return false;
+    stopPlay();
+    var bt = clone(tokens), bs = clone(strokes);
+    mode = (d.mode === 2 || d.mode === 3) ? d.mode : 1;
+    ko = (typeof d.ko === "number") ? d.ko : 0;
+    tokens = clone(d.tokens); labels = d.labels ? clone(d.labels) : {};
+    strokes = d.strokes ? clone(d.strokes) : {};
+    frames = d.frames ? clone(d.frames) : [];
+    fsel = -1;
+    ALL.forEach(function(id){
+      if(!tokens[id]) tokens[id] = {x:500, y:320};
+      if(rows[id]){
+        rows[id].nm.value = (labels[id] && labels[id].n) ? labels[id].n : "";
+        rows[id].rl.value = (labels[id] && labels[id].r) ? labels[id].r : "";
+      }
+    });
+    applyMode(mode); updKo(); renderChips(); draw(); saveState();
+    pushHist({t:"tk", b:bt, a:snap(), sb:bs, sa:clone(strokes)});
+    return true;
+  }
+
+  function drawThumb(canvas, data){
+    var tctx = canvas.getContext("2d");
+    tctx.save(); tctx.scale(0.2, 0.2);
+    drawField(tctx);
+    Object.keys(data.strokes || {}).forEach(function(k){ drawStroke(data.strokes[k], tctx); });
+    ALL.forEach(function(id){
+      if(!FORM[data.mode] || !FORM[data.mode][id]) return;
+      var pos = data.tokens && data.tokens[id]; if(!pos) return;
+      tctx.fillStyle = id === "ball" ? "#ffffff" : (id.charAt(0) === "b" ? "#2f7bff" : "#ff8a1f");
+      tctx.beginPath(); tctx.arc(pos.x, pos.y, id === "ball" ? 20 : 26, 0, Math.PI * 2); tctx.fill();
+    });
+    tctx.restore();
+  }
+
+  function renderLib(){
+    var box = $("lib"); if(!box) return;
+    box.textContent = "";
+    var lib = loadLib();
+    if(!lib.length){ var h = document.createElement("div"); h.className = "hint"; h.textContent = t("no_tactics"); box.appendChild(h); return; }
+    lib.forEach(function(entry, idx){
+      var card = document.createElement("div"); card.className = "lcard";
+      var th = document.createElement("canvas"); th.width = 200; th.height = 128;
+      drawThumb(th, entry.data);
+      var bar = document.createElement("div"); bar.className = "lb2";
+      var name = document.createElement("span"); name.className = "ln";
+      var nm = document.createElement("span"); nm.textContent = entry.name;
+      var dt = document.createElement("small");
+      dt.textContent = entry.data.mode + "v" + entry.data.mode + " · " + new Date(entry.ts).toLocaleDateString(curLang === "tr" ? "tr-TR" : "en-US");
+      name.appendChild(nm); name.appendChild(dt);
+      var bLoad = document.createElement("button"); bLoad.textContent = t("btn_load");
+      bLoad.onclick = function(){ if(applyTactic(entry.data)) window.scrollTo({top:0, behavior:"smooth"}); };
+      var bDel = document.createElement("button"); bDel.className = "ghost"; bDel.textContent = t("btn_delete");
+      bDel.onclick = function(){ var l = loadLib(); l.splice(idx, 1); persistLib(l); renderLib(); };
+      bar.appendChild(name); bar.appendChild(bLoad); bar.appendChild(bDel);
+      card.appendChild(th); card.appendChild(bar);
+      box.appendChild(card);
+    });
+  }
+
+  function encodeTactic(data){
+    var s = unescape(encodeURIComponent(JSON.stringify(data)));
+    return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodeTactic(code){
+    var b64 = code.trim().replace(/-/g, "+").replace(/_/g, "/");
+    while(b64.length % 4) b64 += "=";
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return JSON.parse(new TextDecoder("utf-8").decode(bytes));
+  }
+
+  var bSave = $("bSave");
+  if(bSave) bSave.onclick = function(){
+    var inp = $("sname");
+    var name = (inp && inp.value.trim()) || (t("default_tactic") + " " + new Date().toLocaleTimeString(curLang === "tr" ? "tr-TR" : "en-US", {hour:"2-digit", minute:"2-digit"}));
+    var lib = loadLib();
+    lib.unshift({name: name, ts: Date.now(), data: tacticData()});
+    persistLib(lib.slice(0, 50));
+    if(inp) inp.value = "";
+    renderLib();
+    alert(t("alert_saved"));
+  };
+
+  var bLoadCode = $("bLoadCode");
+  if(bLoadCode) bLoadCode.onclick = function(){
+    var inp = $("tcode"), code = inp ? inp.value.trim() : "";
+    if(!code) return;
+    var data;
+    try { data = code.charAt(0) === "{" ? JSON.parse(code) : decodeTactic(code); }
+    catch(_){ alert(t("alert_invalid_code")); return; }
+    if(!applyTactic(data)){ alert(t("alert_invalid_code")); return; }
+    inp.value = "";
+    window.scrollTo({top:0, behavior:"smooth"});
+  };
+
+  var bShareCode = $("bShareCode");
+  if(bShareCode) bShareCode.onclick = function(){
+    var inp = $("tcode");
+    var code = encodeTactic(tacticData());
+    if(inp){ inp.value = code; inp.focus(); inp.select(); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(function(){ alert(t("alert_code_ready")); }, function(){});
+    }
+  };
+
+  // --- Klavye kısayolları ---
+  document.addEventListener("keydown", function(e){
+    var tag = (e.target && e.target.tagName) || "";
+    if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if((e.ctrlKey || e.metaKey) && (e.key === "z" || e.key === "Z")){
+      e.preventDefault();
+      if(e.shiftKey) doRedo(); else doUndo();
+      return;
+    }
+    if((e.ctrlKey || e.metaKey) && (e.key === "y")){ e.preventDefault(); doRedo(); return; }
+    if(e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = (e.key || "").toLowerCase();
+    if(k === "v") setTool("move");
+    else if(k === "p") setTool("pen");
+    else if(k === "a") setTool("arrow");
+    else if(k === "r") setTool("rect");
+    else if(k === "c") setTool("circle");
+    else if(k === "e") setTool("eraser");
+    else if(k === " " && tag !== "BUTTON"){ e.preventDefault(); var bp = $("bPlay"); if(bp) bp.click(); }
+  });
 
   // PRO IQ SOHBET SİSTEMİ (RLCS & SSL MEKANİK MODELİ)
   var bToggleAi = $("bToggleAi"), aiDrawer = $("aiDrawer"), bCloseAi = $("bCloseAi");
@@ -788,7 +1113,8 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
 
   async function sendAiMessage(){
     var text = aiInput.value.trim();
-    if(!text) return;
+    if(!text || aiSend.disabled) return;
+    aiSend.disabled = true;
 
     var uMsg = document.createElement("div");
     uMsg.className = "msg user";
@@ -828,18 +1154,20 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
         })
       });
 
+      if(!response.ok) throw new Error("AI request failed: " + response.status);
       var reply = await response.text();
       reply = cleanMarkdown(reply);
 
-      aiChatBody.removeChild(loadingMsg);
+      if(loadingMsg.parentNode) loadingMsg.parentNode.removeChild(loadingMsg);
       var aMsg = document.createElement("div");
       aMsg.className = "msg ai";
       aMsg.textContent = reply;
       aiChatBody.appendChild(aMsg);
       aiChatBody.scrollTop = aiChatBody.scrollHeight;
+      aiSend.disabled = false;
 
     } catch(err) {
-      aiChatBody.removeChild(loadingMsg);
+      if(loadingMsg.parentNode) loadingMsg.parentNode.removeChild(loadingMsg);
       var errDiv = document.createElement("div");
       errDiv.className = "msg ai";
       errDiv.textContent = curLang === "tr" 
@@ -847,6 +1175,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
         : "You can specify your mechanic or gamesense question for RLCS and SSL standard analysis.";
       aiChatBody.appendChild(errDiv);
       aiChatBody.scrollTop = aiChatBody.scrollHeight;
+      aiSend.disabled = false;
     }
   }
 
@@ -854,14 +1183,20 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
   aiInput.onkeydown = function(e){ if(e.key === "Enter") sendAiMessage(); };
 
   function applyLanguage(){
+    document.documentElement.lang = curLang;
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var k = el.getAttribute("data-i18n"); if(t(k)) el.textContent = t(k);
     });
     document.querySelectorAll("[data-i18n-ph]").forEach(function(el){
       var k = el.getAttribute("data-i18n-ph"); if(t(k)) el.placeholder = t(k);
     });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-aria"); if(t(k)) el.setAttribute("aria-label", t(k));
+    });
+    var bl = $("bLang");
+    if(bl) bl.textContent = curLang.toUpperCase() + " / " + (curLang === "tr" ? "EN" : "TR");
     updPlayerPlaceholders();
-    updKo(); updSide();
+    updKo(); updSide(); renderChips(); renderLib();
   }
 
   var bLang = $("bLang");
