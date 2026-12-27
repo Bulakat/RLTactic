@@ -196,12 +196,6 @@ input, select, textarea{padding:8px 12px;border-radius:12px;border:1px solid var
     <div class="msg ai" data-i18n="ai_welcome">Selam! Ben Pro IQ. Tahtayı görerek cevap veririm — rotasyon, kickoff, boost, mekanikler... Aşağıdan birini seç ya da direk yaz.</div>
   </div>
   <div class="ai-footer">
-    <div class="chips" id="quickChips" style="margin:0">
-      <button class="chip" style="min-height:32px;font-size:12.5px" data-i18n="qchip_rot">Tahtaya göre rotasyonum nasıl?</button>
-      <button class="chip" style="min-height:32px;font-size:12.5px" data-i18n="qchip_kick">Kickoff'ta ne yapmalıyım?</button>
-      <button class="chip" style="min-height:32px;font-size:12.5px" data-i18n="qchip_speed">Speedflip nasıl atılır?</button>
-      <button class="chip" style="min-height:32px;font-size:12.5px" data-i18n="qchip_boost">Boost'u nasıl yönetmeliyim?</button>
-    </div>
     <div class="ai-input-row">
       <input type="text" id="aiInput" data-i18n-ph="chat_ph" placeholder="Pro IQ'ya mekanik veya taktik sor...">
       <button id="aiSend" class="cta" data-i18n="chat_send">Gönder</button>
@@ -262,7 +256,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       p_name: "İsim", p_role: "Rol",
       fab_btn: "🤖 Pro IQ Asistanı",
       drawer_title: "Pro IQ Taktik Asistanı",
-      ai_welcome: "Selam! Ben Pro IQ. Tahtayı görerek cevap veririm — rotasyon, kickoff, boost, mekanikler... Aşağıdan birini seç ya da direk yaz.",
+      ai_welcome: "Selam, pro! Tahtayı okuyup rotasyonu, kickoff'ı ve boost'u somut olarak çözümliyorum. Hemen birini seç ya da sor.",
       qchip_rot: "Tahtaya göre rotasyonum nasıl?",
       qchip_kick: "Kickoff'ta ne yapmalıyım?",
       qchip_speed: "Speedflip nasıl atılır?",
@@ -293,7 +287,7 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
       p_name: "Name", p_role: "Role",
       fab_btn: "🤖 Pro IQ Assistant",
       drawer_title: "Pro IQ Tactical Assistant",
-      ai_welcome: "Hey! I'm Pro IQ. I answer from the board state — rotation, kickoffs, boost, mechanics... Pick one below or just ask.",
+      ai_welcome: "Hey RL champ! Tahtayı çözmek için buradayım — rotasyon, kickoff ve boost mekanikleriyim. Hangi soruya cevap verelim?"
       qchip_rot: "How is my rotation on this board?",
       qchip_kick: "What should I do on kickoff?",
       qchip_speed: "How do I speedflip?",
@@ -1196,7 +1190,8 @@ document.getElementById('bDownloadApp')?.addEventListener('click', async () => {
     var t = q || "";
     if(/[şğüöçıİ]/.test(t)) return "tr";
     var ql = normQ(t);
-    if(/\b(how|what|should|when|where|why|explain|tell me|can you|the|my|me)\b/.test(ql)) return "en";
+    if(/\b(nasil|nasıl|nedir|neden|neler|kim|hangi|nerede|selam|merhaba|teşekkür|tesekkur|sağol|sagol|yardım|yardim|kimsin|nasıl|yapmalı|yapmali|atılır|atilir|olur|iyi|kötü|kotu)\b/.test(ql)) return "tr";
+    if(/\b(how|what|should|when|where|why|explain|tell|can you|could you|the|my|me|hi|hello|hey|thanks|thank you|help|bye|please|who|which|is|are|do|does|am|i'm|im|you|your|good|rotation|kickoff|boost)\b/.test(ql)) return "en";
     return curLang;
   }
 
